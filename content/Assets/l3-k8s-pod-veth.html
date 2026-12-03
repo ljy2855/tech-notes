@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pod는 veth로 노드에 붙는다</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · L3 Container Network</p>
+    <h1>Pod는 veth로 노드에 붙는다</h1>
+
+    <div class="diagram-container">
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="l3-k8s-pod-veth-title l3-k8s-pod-veth-desc">
+<title id="l3-k8s-pod-veth-title">Pod는 veth로 노드에 붙는다</title>
+<desc id="l3-k8s-pod-veth-desc">Pod A 안의 app과 sidecar는 eth0 하나와 localhost를 공유하고, 각 Pod의 eth0은 veth pair로 노드의 lxc 인터페이스에 연결된다. 같은 노드의 두 Pod 사이 통신은 노드 datapath에서 바로 전달되어 물리 NIC를 나가지 않는다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="40" width="880" height="376" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.16)" stroke-width="0.8"/>
+<rect x="52" y="34" width="128" height="12" rx="2" fill="#f5f5f5"/>
+<text x="58" y="43" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">NODE A · HOST NETNS</text>
+<rect x="72" y="80" width="296" height="168" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.16)" stroke-width="0.8"/>
+<rect x="84" y="74" width="92" height="12" rx="2" fill="#f5f5f5"/>
+<text x="90" y="83" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">POD A · NETNS</text>
+<rect x="72" y="284" width="296" height="108" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.16)" stroke-width="0.8"/>
+<rect x="84" y="278" width="100" height="12" rx="2" fill="#f5f5f5"/>
+<text x="90" y="287" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">POD A2 · NETNS</text>
+<path d="M184,134 L256,134" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4"/>
+<path d="M140,156 L140,180" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M300,156 L300,180" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M184,340 L216,340" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M344,204 L456,204" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M456,340 L344,340" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M552,204 L616,204" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M616,340 L552,340" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M768,272 L808,272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="190.0" y="114" width="60" height="12" rx="2" fill="#f5f5f5"/>
+<text x="220" y="123" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOCALHOST</text>
+<rect x="382.0" y="184" width="60" height="12" rx="2" fill="#f5f5f5"/>
+<text x="412" y="193" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VETH PAIR</text>
+<rect x="382.0" y="320" width="60" height="12" rx="2" fill="#f5f5f5"/>
+<text x="412" y="329" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VETH PAIR</text>
+<rect x="96" y="112" width="88" height="44" rx="6" fill="#f5f5f5"/>
+<rect x="96" y="112" width="88" height="44" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="140.0" y="138.5" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">app</text>
+<rect x="256" y="112" width="88" height="44" rx="6" fill="#f5f5f5"/>
+<rect x="256" y="112" width="88" height="44" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="300.0" y="138.5" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">sidecar</text>
+<rect x="96" y="180" width="248" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="96" y="180" width="248" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="220.0" y="200.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">eth0</text>
+<text x="220.0" y="217.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.1</text>
+<rect x="96" y="316" width="88" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="96" y="316" width="88" height="48" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="140.0" y="344.5" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">app</text>
+<rect x="216" y="316" width="128" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="216" y="316" width="128" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="280.0" y="336.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">eth0</text>
+<text x="280.0" y="353.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.2</text>
+<rect x="456" y="180" width="96" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="456" y="180" width="96" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="504.0" y="208.5" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">lxc1</text>
+<rect x="456" y="316" width="96" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="456" y="316" width="96" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="504.0" y="344.5" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">lxc2</text>
+<rect x="616" y="180" width="152" height="184" rx="6" fill="#f5f5f5"/>
+<rect x="616" y="180" width="152" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="624" y="188" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="638.0" y="197" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CNI</text>
+<text x="692.0" y="268.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">노드 datapath</text>
+<text x="692.0" y="285.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">route · bridge · eBPF</text>
+<rect x="808" y="248" width="96" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="808" y="248" width="96" height="48" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="856.0" y="268.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">물리 NIC</text>
+<text x="856.0" y="285.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.1</text>
+<text x="616" y="396" fill="#bf4520" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">같은 노드 Pod끼리는 NIC를 나가지 않는다</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -22,131 +22,21 @@
             }
           },
           {
-            "id": "9c9c81eb3be1d7e2",
+            "id": "e60dab8015503cfa",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/posts/network/bottom-up/L3 Network Layer (2) - Container Network.md",
+                "file": "content/posts/network/sw-lb/Katran 코드 리뷰.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "L3 Network Layer (2) - Container Network"
-            }
-          },
-          {
-            "id": "645fa4925593a975",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.15.1"
-              },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.15.1"
-            }
-          },
-          {
-            "id": "e60dab8015503cfa",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/search/%08%EC%9A%B0%EB%8F%99/@34.3398685,134.0527984,21z/data=!4m2!2m1!6e5?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "곕룞 - Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "곕룞 - Google 지도"
-            }
-          },
-          {
-            "id": "e1ff708b50c02612",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/place/%ED%85%8C%EC%9A%B0%EC%B9%98%EC%9A%B0%EB%8F%99+%EC%B8%A0%EB%A3%A8%EB%A7%88%EB%A3%A8/@34.343528,134.0530179,17z/data=!3m1!5s0x3553eb9b1d01228b:0x1fcfdcc846e5d3d3!4m6!3m5!1s0x3553eb9b4c753627:0x3dc13604a8fc245d!8m2!3d34.342381!4d134.0523956!16s%2Fg%2F1v5k0vc0?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "테우치우동 츠루마루 - Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "테우치우동 츠루마루 - Google 지도"
-            }
-          },
-          {
-            "id": "8ca5077c24e462f0",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/@34.2901744,134.0412948,13.05z?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "Google 지도"
-            }
-          },
-          {
-            "id": "c7aad352bfe78823",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/place/%EC%9D%BC%EB%B3%B8+%EC%97%90%ED%9E%88%EB%A9%94%ED%98%84+%EC%8B%9C%EC%BD%94%EC%BF%A0%EC%B6%94%EC%98%A4%EC%8B%9C/@33.9363625,133.4389929,12z/data=!3m1!4b1!4m14!1m7!3m6!1s0x3553932d833f7107:0x3ef08a4aef426f6a!2z7Iuc7Iuc64W466CI7J206rCEIOyghOunneuMgA!8m2!3d34.3584418!4d134.0985474!16s%2Fg%2F1tlc5x2l!3m5!1s0x3551ead59135cc7d:0x35ff968c9c51f47f!8m2!3d33.9804152!4d133.5490295!16zL20vMDM5eWN6?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "시코쿠추오시 - Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "시코쿠추오시 - Google 지도"
-            }
-          },
-          {
-            "id": "11d60a51e7f1e620",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/place/Umie/@34.3506956,134.0399921,14z/data=!4m6!3m5!1s0x3553ec7fbc3bcfed:0x51e78e34b6a771a!8m2!3d34.3512226!4d134.0562141!16s%2Fg%2F1tc_nv87?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "Umie - Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "Umie - Google 지도"
-            }
-          },
-          {
-            "id": "3f7a5b5387251835",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/place/Takamatsu+Marugamemachi+Shopping+St,+Marugamemachi,+Takamatsu,+Kagawa+760-0029+%EC%9D%BC%EB%B3%B8/@34.3435992,134.0500082,17z/data=!3m1!4b1!4m6!3m5!1s0x3553eb9a8b3c3d1b:0x70e2459645706b1d!8m2!3d34.3435992!4d134.0500082!16s%2Fg%2F11h55vj04p?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "Takamatsu Marugamemachi Shopping St - Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "Takamatsu Marugamemachi Shopping St - Google 지도"
-            }
-          },
-          {
-            "id": "208671221b893261",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.google.com/maps/search/%EB%8F%88%ED%82%A4%ED%98%B8%ED%85%8C/@34.3418819,134.0414697,16.07z?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-                "title": "돈키호테 - Google 지도",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "돈키호테 - Google 지도"
+              "title": "Katran 코드 리뷰"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -180,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "ebpf",
+                "query": "katran",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -201,7 +91,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -308,36 +199,36 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "645fa4925593a975",
+  "active": "e60dab8015503cfa",
   "lastOpenFiles": [
-    "private/여행/~$26.10 다카마쓰 비용.xlsx",
-    "content/posts/network/bottom-up/L3 Network Layer.md",
+    "content/Assets/l3-k8s-troubleshoot.png",
+    "content/Assets/l3-k8s-service-path.png",
+    "content/Assets/l3-k8s-pod-veth.png",
+    "content/Assets/l3-k8s-native-vs-vxlan.png",
+    "content/Assets/l3-k8s-native-routing.png",
+    "content/Assets/l3-k8s-metallb.png",
+    "content/Assets/l3-k8s-bgp-podcidr.png",
+    "content/Assets/l3-k8s-troubleshoot.html",
+    "content/Assets/l3-k8s-metallb.html",
+    "content/Assets/l3-k8s-service-path.html",
+    "content/Assets/l3-k8s-bgp-podcidr.html",
+    "content/Assets/l3-k8s-native-vs-vxlan.html",
+    "content/Assets/l3-k8s-native-routing.html",
+    "content/Assets/l3-k8s-pod-veth.html",
     "content/posts/network/bottom-up/L3 Network Layer (2) - Container Network.md",
+    "content/posts/network/bottom-up/L3 Network Layer.md",
     "content/posts/network/bottom-up/L2 datalink.md",
+    "content/posts/network/bottom-up/L4 Transport.md",
+    "private/여행/~$26.10 다카마쓰 비용.xlsx",
     "content/Assets/l3-evpn.png",
     "content/Assets/l3-vxlan-encap.png",
     "content/Assets/l3-clos-ecmp.png",
     "content/Assets/l3-bgp-as-path.png",
-    "content/Assets/l3-ad-vs-lpm.png",
-    "content/Assets/l3-route-hops.png",
     "content/Assets/l3-evpn.html",
     "content/Assets/l3-vxlan-encap.html",
-    "content/Assets/l3-clos-ecmp.html",
-    "content/Assets/l3-bgp-as-path.html",
-    "content/Assets/l3-ad-vs-lpm.html",
-    "content/Assets/l3-route-hops.html",
-    "content/Assets/l2-mlag.png",
-    "content/Assets/l2-vlan.png",
-    "content/Assets/l2-arp.png",
-    "content/Assets/l2-frame-forwarding.png",
-    "content/Assets/l2-mlag.html",
-    "content/Assets/l2-vlan.html",
-    "content/Assets/l2-arp.html",
-    "content/Assets/l2-frame-forwarding.html",
     "content/posts/AI/Untitled.md",
     "content/notes/ai/Vector Search.md",
     "content/notes/ai/Evaluation.md",
-    "content/posts/network/bottom-up/L4 Transport.md",
     "content/posts/network/bottom-up/L1 physical.md",
     "private/여행/26.10 다카마스.md",
     "Excalidraw/Drawing 2026-10-18 13.44.23.excalidraw.md",

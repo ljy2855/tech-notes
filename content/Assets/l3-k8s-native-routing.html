@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native routing: next hop만 Node B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · L3 Container Network</p>
+    <h1>Native routing: next hop만 Node B</h1>
+
+    <div class="diagram-container">
+<svg viewBox="0 0 960 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="l3-k8s-native-routing-title l3-k8s-native-routing-desc">
+<title id="l3-k8s-native-routing-title">Native routing: next hop만 Node B</title>
+<desc id="l3-k8s-native-routing-desc">Pod A(10.10.10.1)가 Pod B(10.10.20.1)로 보낼 때 Node A는 10.10.20.0/24 via 192.168.1.2 경로로 Node B를 next hop으로 고르고, Node B는 10.10.20.1/32 dev lxc1 경로로 Pod B에 전달한다. 프레임의 목적지 MAC만 Node B이고 IP 헤더는 Pod IP 그대로다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<path d="M160,76 L216,76" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M368,76 L424,76" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M536,76 L592,76" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M744,76 L800,76" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M292,104 L292,152" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4"/>
+<path d="M668,104 L668,152" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="40" y="48" width="120" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="48" width="120" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="100.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Pod A</text>
+<text x="100.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.1</text>
+<rect x="216" y="48" width="152" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="216" y="48" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="292.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Node A</text>
+<text x="292.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.1</text>
+<rect x="424" y="48" width="112" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="424" y="48" width="112" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="480.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Switch</text>
+<text x="480.0" y="89.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">L2 전달</text>
+<rect x="592" y="48" width="152" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="592" y="48" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="668.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Node B</text>
+<text x="668.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.2</text>
+<rect x="800" y="48" width="120" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="800" y="48" width="120" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="860.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Pod B</text>
+<text x="860.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.20.1</text>
+<rect x="168" y="152" width="248" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="168" y="152" width="248" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="182" y="170" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">NODE A · ROUTE LOOKUP</text>
+<rect x="174" y="180" width="236" height="18" rx="2" fill="rgba(191,69,32,0.08)"/>
+<text x="182" y="193" fill="#bf4520" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">10.10.20.0/24</text>
+<text x="281" y="193" fill="#bf4520" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">via 192.168.1.2</text>
+<rect x="544" y="152" width="248" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="544" y="152" width="248" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="558" y="170" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">NODE B · ROUTE LOOKUP</text>
+<rect x="550" y="180" width="236" height="18" rx="2" fill="rgba(191,69,32,0.08)"/>
+<text x="558" y="193" fill="#bf4520" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">10.10.20.1/32</text>
+<text x="657" y="193" fill="#bf4520" font-size="10.5" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">dev lxc1</text>
+<rect x="360" y="296" width="168" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="360" y="296" width="168" height="44" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="444.0" y="315.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Eth</text>
+<text x="444.0" y="330.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">dst = Node B MAC</text>
+<rect x="528" y="296" width="232" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="528" y="296" width="232" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="644.0" y="315.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">IP</text>
+<text x="644.0" y="330.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.1 → 10.10.20.1</text>
+<rect x="760" y="296" width="80" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="760" y="296" width="80" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="800.0" y="322.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">payload</text>
+<text x="40" y="312" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">Node A → Node B</text>
+<text x="40" y="330" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">선로 위의 프레임</text>
+<path d="M360,288 V280 H528 V288" fill="none" stroke="#bf4520" stroke-width="1"/>
+<text x="444.0" y="270" fill="#bf4520" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">next hop만 Node B</text>
+<path d="M528,288 V280 H760 V288" fill="none" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="644.0" y="270" fill="#4f5d75" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Pod IP 그대로</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native routing vs VXLAN overlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · L3 Container Network</p>
+    <h1>Native routing vs VXLAN overlay</h1>
+
+    <div class="diagram-container">
+<svg viewBox="0 0 960 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="l3-k8s-native-vs-vxlan-title l3-k8s-native-vs-vxlan-desc">
+<title id="l3-k8s-native-vs-vxlan-title">Native routing vs VXLAN overlay</title>
+<desc id="l3-k8s-native-vs-vxlan-desc">VXLAN overlay에서는 Node A와 Node B가 VTEP이 되어 Pod 패킷을 Outer IP 192.168.1.1 → 192.168.1.2, UDP 8472, VXLAN 헤더로 감싼다. 물리망은 Node IP만 보고, native routing과 달리 Pod IP를 몰라도 된다. 늘어난 50B만큼 Pod MTU를 줄여야 한다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<path d="M160,76 L216,76" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M368,76 L424,76" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M536,76 L592,76" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M744,76 L800,76" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="40" y="48" width="120" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="48" width="120" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="100.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Pod A</text>
+<text x="100.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.1</text>
+<rect x="216" y="48" width="152" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="216" y="48" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="224" y="56" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="240.0" y="65" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VTEP</text>
+<text x="292.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Node A</text>
+<text x="292.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.1</text>
+<rect x="424" y="48" width="112" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="424" y="48" width="112" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="480.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">물리망</text>
+<text x="480.0" y="89.0" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Node IP만 봄</text>
+<rect x="592" y="48" width="152" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="592" y="48" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="600" y="56" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="616.0" y="65" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VTEP</text>
+<text x="668.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Node B</text>
+<text x="668.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.2</text>
+<rect x="800" y="48" width="120" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="800" y="48" width="120" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="860.0" y="72.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Pod B</text>
+<text x="860.0" y="89.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.20.1</text>
+<rect x="632" y="168" width="56" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="632" y="168" width="56" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="660.0" y="194.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Eth</text>
+<rect x="688" y="168" width="160" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="688" y="168" width="160" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="768.0" y="187.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">IP</text>
+<text x="768.0" y="202.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.1 → 10.10.20.1</text>
+<rect x="848" y="168" width="72" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="848" y="168" width="72" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="884.0" y="194.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">payload</text>
+<rect x="256" y="272" width="72" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="256" y="272" width="72" height="44" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="292.0" y="298.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Outer Eth</text>
+<rect x="328" y="272" width="168" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="328" y="272" width="168" height="44" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="412.0" y="291.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Outer IP</text>
+<text x="412.0" y="306.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.1 → 192.168.1.2</text>
+<rect x="496" y="272" width="72" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="496" y="272" width="72" height="44" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="532.0" y="291.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UDP</text>
+<text x="532.0" y="306.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">dst 8472</text>
+<rect x="568" y="272" width="64" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="568" y="272" width="64" height="44" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="600.0" y="291.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">VXLAN</text>
+<text x="600.0" y="306.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">VNI</text>
+<rect x="632" y="272" width="56" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="632" y="272" width="56" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="660.0" y="298.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Eth</text>
+<rect x="688" y="272" width="160" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="688" y="272" width="160" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="768.0" y="291.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">IP</text>
+<text x="768.0" y="306.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10.10.10.1 → 10.10.20.1</text>
+<rect x="848" y="272" width="72" height="44" rx="2" fill="#f5f5f5"/>
+<rect x="848" y="272" width="72" height="44" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="884.0" y="298.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">payload</text>
+<text x="40" y="184" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">Native routing</text>
+<text x="40" y="202" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">물리망이 Pod IP를 라우팅</text>
+<text x="40" y="288" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">VXLAN overlay</text>
+<text x="40" y="306" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">Node IP로 감싸서 전달</text>
+<path d="M256,264 V256 H632 V264" fill="none" stroke="#bf4520" stroke-width="1"/>
+<text x="444.0" y="246" fill="#bf4520" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">노드가 붙이는 헤더 · +50B</text>
+<path d="M632,316 V324 H920 V316" fill="none" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="776.0" y="344" fill="#4f5d75" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">underlay 1500 → Pod MTU 1450</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>
