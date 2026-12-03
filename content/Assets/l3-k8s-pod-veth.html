@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pod는 veth로 노드에 붙는다</title>
+  <title>Pod netns와 veth pair</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,11 +56,11 @@
 <body>
   <div class="frame">
     <p class="eyebrow">Architecture · L3 Container Network</p>
-    <h1>Pod는 veth로 노드에 붙는다</h1>
+    <h1>Pod netns와 veth pair</h1>
 
     <div class="diagram-container">
 <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="l3-k8s-pod-veth-title l3-k8s-pod-veth-desc">
-<title id="l3-k8s-pod-veth-title">Pod는 veth로 노드에 붙는다</title>
+<title id="l3-k8s-pod-veth-title">Pod netns와 veth pair</title>
 <desc id="l3-k8s-pod-veth-desc">Pod A 안의 app과 sidecar는 eth0 하나와 localhost를 공유하고, 각 Pod의 eth0은 veth pair로 노드의 lxc 인터페이스에 연결된다. 같은 노드의 두 Pod 사이 통신은 노드 datapath에서 바로 전달되어 물리 NIC를 나가지 않는다.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
 <rect width="100%" height="100%" fill="#f5f5f5"/>
@@ -121,7 +121,7 @@
 <rect x="808" y="248" width="96" height="48" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
 <text x="856.0" y="268.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">물리 NIC</text>
 <text x="856.0" y="285.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">192.168.1.1</text>
-<text x="616" y="396" fill="#bf4520" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">같은 노드 Pod끼리는 NIC를 나가지 않는다</text>
+<text x="616" y="396" fill="#bf4520" font-size="12.5" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">같은 노드 Pod 간 통신은 NIC 안 거침</text>
 </svg>
     </div>
   </div>

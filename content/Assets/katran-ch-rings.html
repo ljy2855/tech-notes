@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ch_rings 조회: VIP별 ring을 이어붙인 배열</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · doc-inline</p>
+    <h1>ch_rings 조회: VIP별 ring을 이어붙인 배열</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="katran-ch-rings-title katran-ch-rings-desc">
+<title id="katran-ch-rings-title">ch_rings 조회: VIP별 ring을 이어붙인 배열</title>
+<desc id="katran-ch-rings-desc">vip_map에서 얻은 vip_num과 src IP, port의 jhash로 key = vip_num × RING_SIZE + hash를 만들고, 모든 VIP의 ring을 이어붙인 ch_rings 배열에서 real id를 꺼내 reals로 real IP를 찾는다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="184" y1="76" x2="232" y2="76" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="184" y1="164" x2="232" y2="164" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M376,76 L400,76 Q408,76 408,84 L408,92 Q408,100 416,100 L448,100" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M376,164 L400,164 Q408,164 408,156 L408,148 Q408,140 416,140 L448,140" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="544" y1="160" x2="544" y2="232" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<line x1="544" y1="280" x2="544" y2="328" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="640" y1="356" x2="704" y2="356" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="552" y="190" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="566" y="199" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">KEY</text>
+<rect x="552" y="298" width="48" height="12" rx="2" fill="#f5f5f5"/>
+<text x="576" y="307" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REAL ID</text>
+<rect x="40" y="48" width="144" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="48" width="144" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="112" y="73.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">dst = VIP</text>
+<text x="112" y="87.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">IP · port · proto</text>
+<rect x="232" y="48" width="144" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="232" y="48" width="144" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="304" y="73.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">vip_map</text>
+<text x="304" y="87.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">→ vip_num</text>
+<rect x="40" y="136" width="144" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="136" width="144" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="112" y="159.7" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">src IP · ports</text>
+<text x="112" y="176.7" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">hash 입력</text>
+<rect x="232" y="136" width="144" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="232" y="136" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="304" y="161.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">jhash</text>
+<text x="304" y="175.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">% RING_SIZE</text>
+<rect x="448" y="80" width="192" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="448" y="80" width="192" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="544" y="110.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">key</text>
+<text x="544" y="124.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">vip_num × RING_SIZE</text>
+<text x="544" y="138.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+ hash</text>
+<rect x="40" y="232" width="280" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="232" width="280" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="180" y="253.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">vip_num 0</text>
+<text x="180" y="267.6" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">65537 slots</text>
+<rect x="320" y="232" width="280" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="320" y="232" width="280" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="460" y="253.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">vip_num 1</text>
+<text x="460" y="267.6" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">65537 slots</text>
+<rect x="600" y="232" width="280" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="232" width="280" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="740" y="253.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">vip_num 2</text>
+<text x="740" y="267.6" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">65537 slots</text>
+<rect x="880" y="232" width="40" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="880" y="232" width="40" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="900" y="260.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">…</text>
+<rect x="448" y="328" width="192" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="448" y="328" width="192" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="544" y="353.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">reals</text>
+<text x="544" y="367.6" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">real id → real IP</text>
+<rect x="704" y="328" width="216" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="704" y="328" width="216" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="812" y="353.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">IPIP encap</text>
+<text x="812" y="367.6" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">outer dst = real IP</text>
+<text x="44" y="224" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">[0]</text>
+<text x="324" y="224" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">[65537]</text>
+<text x="604" y="224" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">[131074]</text>
+<rect x="532" y="232" width="24" height="48" rx="2" fill="#f5f5f5"/><rect x="532" y="232" width="24" height="48" rx="2" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.2"/>
+<text x="40" y="312" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">해시 입력에 dst(VIP)가 없다</text>
+<text x="40" y="332" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">VIP 구분은 offset이 대신한다</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

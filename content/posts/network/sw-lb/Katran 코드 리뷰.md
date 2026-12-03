@@ -2,30 +2,7 @@
 
 ## Katran Overview
 
-```mermaid
-flowchart TB
-    subgraph CP["Control Plane (user space)"]
-        direction LR
-        GRPC["`**gRPC server**
-        VIP/real 추가·삭제`"] --> LIB["`**KatranLb (C++)**
-        설정 → map 반영
-        Maglev ring 계산`"]
-    end
-    subgraph DP["Data Plane (kernel, XDP)"]
-        BAL["`**balancer_kern.c**
-        패킷당 실행`"]
-    end
-    MAPS[("`**BPF Maps**
-    vip / ch_rings / reals
-    lru / stats`")]
-
-    LIB -->|"bpf syscall로 write"| MAPS
-    MAPS -->|"패킷 처리 중 lookup"| BAL
-
-    style LIB fill:#d1ecf1,stroke:#17a2b8,color:#000
-    style BAL fill:#fff3cd,stroke:#ffc107,color:#000
-    style MAPS fill:#d4edda,stroke:#28a745,color:#000
-```
+![[katran-overview.png]]
 
 Katran은 크게 두 컴포넌트로 이루어진다.
 
@@ -67,21 +44,7 @@ eBPF는 커널 안에서 코드를 실행할 수 있게 해주고, 커널과 use
 
 진입점은 NIC 드라이버에 attach된 XDP 프로그램 하나다. 반환값으로 패킷의 운명이 정해진다.
 
-```mermaid
-flowchart LR
-    NIC(["`NIC 수신`"]) --> PROG["`**xdp balancer**
-    balancer_kern.c`"]
-    PROG -->|"VIP 아님"| PASS["`XDP_PASS
-    커널 스택으로`"]
-    PROG -->|"encap 완료"| TX["`XDP_TX
-    backend로 되돌려 전송`"]
-    PROG -->|"비정상"| DROP["`XDP_DROP`"]
-
-    style PROG fill:#fff3cd,stroke:#ffc107,color:#000
-    style TX fill:#d4edda,stroke:#28a745,color:#000
-    style PASS fill:#d1ecf1,stroke:#17a2b8,color:#000
-    style DROP fill:#f8d7da,stroke:#dc3545,color:#000
-```
+![[katran-xdp-verdict.png]]
 
 > DSR이므로 응답 경로는 없다. LB가 하는 건 요청을 encap해서 `XDP_TX`로 backend에 쏘는 것까지다. 응답은 Real Server가 Client로 직접 보낸다.
 
@@ -91,37 +54,7 @@ flowchart LR
 
 배경 1편의 Session Table → Maglev 흐름이 여기서 그대로 코드가 된다.
 
-```mermaid
-flowchart TD
-    START["`패킷 수신`"] --> PARSE["`L2/L3/L4 파싱
-    IPv4 / IPv6`"]
-    PARSE --> VIP{"`dst가 VIP?
-    (vip_map lookup)`"}
-    VIP -->|no| PASS["`XDP_PASS`"]
-    VIP -->|yes| KEY["`flow key 생성
-    (5-tuple)`"]
-    KEY --> LRU{"`Session Table
-    lookup (lru)`"}
-    LRU -->|hit| REAL["`기존 real 재사용`"]
-    LRU -->|miss| HASH["`Maglev hash
-    → ch_rings 인덱싱`"]
-    HASH --> PICK["`real 선택`"]
-    PICK --> STORE["`lru에 기록`"]
-    STORE --> REAL
-    REAL --> RLOOK["`reals lookup
-    → real IP`"]
-    RLOOK --> ENCAP["`IPIP/GUE encap
-    outer dst = real IP`"]
-    ENCAP --> STAT["`stats / reals_stats
-    카운터 증가`"]
-    STAT --> TX["`XDP_TX`"]
-
-    style VIP fill:#fff3cd,stroke:#ffc107,color:#000
-    style LRU fill:#fff3cd,stroke:#ffc107,color:#000
-    style HASH fill:#d1ecf1,stroke:#17a2b8,color:#000
-    style ENCAP fill:#d4edda,stroke:#28a745,color:#000
-    style TX fill:#d4edda,stroke:#28a745,color:#000
-```
+![[katran-packet-flow.png]]
 
 ```text
 parse → VIP? → 연결 있으면 재사용 / 없으면 Maglev로 선택 → encap → XDP_TX
@@ -143,6 +76,10 @@ backend가 바뀌어도 기존 연결의 패킷은 원래 가던 backend로 계�
 
 Katran의 map은 크게 **포워딩용**과 **통계용**으로 나뉜다. (실제 `balancer_maps.h` 기준)
 
+패킷 하나가 처리되면서 단계마다 어떤 map을 건드리는지 먼저 보면 이렇다.
+
+![[katran-map-access.png]]
+
 ### 포워딩 (lookup으로 backend를 찾는다)
 
 | Map | 타입 | 저장 내용 |
@@ -151,7 +88,7 @@ Katran의 map은 크게 **포워딩용**과 **통계용**으로 나뉜다. (실�
 | `ch_rings` | `ARRAY` | **Maglev ring**: (vip, hash) → real index |
 | `reals` | `ARRAY` | real index → real 서버 IP/flag |
 | `lru_mapping` | `ARRAY_OF_MAPS` | **CPU별 Session Table**(아래에서 자세히) |
-| `fallback_cache` | `LRU_HASH` | per-CPU lru가 빗나갈 때의 공용 백업 |
+| `fallback_cache` | `LRU_HASH` | per-CPU lru가 없는 CPU가 대신 쓰는 공용 lru |
 | `ctl_array` | `ARRAY` | mac 등 제어값 |
 
 ### 통계 (전부 `PERCPU_ARRAY`)
@@ -164,15 +101,7 @@ Katran의 map은 크게 **포워딩용**과 **통계용**으로 나뉜다. (실�
 
 > **통계가 전부 `PERCPU_ARRAY`인 이유**: CPU마다 자기 복사본에 락 없이 더하기만 하면 된다. 합산은 user space(control plane)가 읽을 때 한 번에 한다. 패킷당 atomic/lock이 없다.
 
-```mermaid
-flowchart LR
-    CPU0["`CPU0 +1`"] --> S0["`slot[cpu0]`"]
-    CPU1["`CPU1 +1`"] --> S1["`slot[cpu1]`"]
-    CPUN["`CPUn +1`"] --> SN["`slot[cpun]`"]
-    S0 & S1 & SN -->|"읽을 때 sum"| USER["`control plane`"]
-
-    style USER fill:#d1ecf1,stroke:#17a2b8,color:#000
-```
+![[katran-percpu-stats.png]]
 
 ---
 
@@ -182,21 +111,7 @@ flowchart LR
 
 연결 추적 테이블은 **CPU마다 따로** 둔다. 그런데 이름만 보면 `LRU_PERCPU_HASH`를 쓸 것 같은데, 실제로는 **`ARRAY_OF_MAPS` 안에 CPU별 `LRU_HASH`를 하나씩** 넣는 구조다.
 
-```mermaid
-flowchart LR
-    PROG["`XDP 프로그램`"] --> CPUID["`bpf_get_smp_processor_id()`"]
-    CPUID --> OUTER["`**lru_mapping**
-    (ARRAY_OF_MAPS)
-    key = cpu id`"]
-    OUTER -->|cpu0| L0["`LRU_HASH (CPU0 전용)`"]
-    OUTER -->|cpu1| L1["`LRU_HASH (CPU1 전용)`"]
-    OUTER -->|cpuN| LN["`LRU_HASH (CPUn 전용)`"]
-
-    style OUTER fill:#fff3cd,stroke:#ffc107,color:#000
-    style L0 fill:#d4edda,stroke:#28a745,color:#000
-    style L1 fill:#d4edda,stroke:#28a745,color:#000
-    style LN fill:#d4edda,stroke:#28a745,color:#000
-```
+![[katran-lru-mapping.png]]
 
 ```text
 cpu = bpf_get_smp_processor_id();
@@ -210,17 +125,11 @@ real = lookup(lru, flow_key);     // 그 안에서 연결 조회
 
 NIC이 5-tuple을 해시해 연결을 CPU에 고정하므로, **한 연결의 패킷은 항상 같은 CPU = 같은 inner LRU**로 온다. 그래서 CPU끼리 테이블을 공유할 필요가 없다.
 
-```mermaid
-flowchart LR
-    F["`연결 A 패킷들`"] -->|RSS| CPU["`항상 CPU k`"]
-    CPU --> LRUk["`CPU k의 LRU만 접근
-    → 락 경합 0`"]
-
-    style CPU fill:#fff3cd,stroke:#ffc107,color:#000
-    style LRUk fill:#d4edda,stroke:#28a745,color:#000
-```
+![[katran-rss-lru.png]]
 
 ### 왜 `LRU_PERCPU_HASH`가 아닌가
+
+![[katran-percpu-vs-aom.png]]
 
 | 구조 | key | value | 문제/이점 |
 | --- | --- | --- | --- |
@@ -231,27 +140,15 @@ flowchart LR
 - `LRU_PERCPU_HASH`라면 key는 공유하면서 value를 CPU 수만큼 들고 있어, 정작 그 연결을 만지는 CPU는 하나인데 **메모리만 N배** 쓴다.
 - 우리가 원하는 값은 "이 연결이 가야 할 real **하나**"다. 일반 `LRU_HASH`의 단일 value가 정확히 그 의미다.
 
-### 그래도 빗나가면? fallback_cache
+### per-CPU lru가 없으면? fallback_cache
 
-RSS 가정이 항상 성립하는 건 아니다. 큐 재해시, CPU 수 초과, `XDP_REDIRECT`로 CPU가 바뀌는 경우가 있다. 그래서 **공용 `fallback_cache (LRU_HASH)`** 를 하나 더 둔다.
+control plane은 설정된 `forwardingCores`에만 inner LRU를 만들어 `lru_mapping`에 넣는다. (`KatranLb::initLrus`) 그 밖의 CPU에서 패킷을 처리하면 `lru_mapping[cpu]` lookup이 실패하고, 이때 **공용 `fallback_cache (LRU_HASH)`** 를 대신 쓴다.
 
-```mermaid
-flowchart TD
-    P["`패킷`"] --> A{"`CPU 전용 lru
-    hit?`"}
-    A -->|yes| OK["`그대로 사용`"]
-    A -->|no| B{"`fallback_cache
-    hit?`"}
-    B -->|yes| OK
-    B -->|no| C["`Maglev로 선택
-    양쪽에 기록`"]
+![[katran-fallback.png]]
 
-    style A fill:#fff3cd,stroke:#ffc107,color:#000
-    style B fill:#d1ecf1,stroke:#17a2b8,color:#000
-    style C fill:#d4edda,stroke:#28a745,color:#000
-```
+> fallback은 miss 다음에 한 번 더 보는 테이블이 아니라 per-CPU lru **대신** 쓰는 테이블이다. 탈 때마다 `FALLBACK_LRU_CNTR`가 올라가고, 소스 주석에도 prod에선 0이어야 정상이라고 적혀 있다.
 
-> per-CPU 테이블은 **속도(락 없음)** 를 위해, fallback은 **정확성(연결이 다른 CPU로 가도 유지)** 을 위해 둔다.
+RSS가 빗나가서 연결이 다른 CPU로 넘어가면 그 CPU의 lru에서는 miss가 난다. 이때는 Maglev로 다시 고르는데, ring이 그대로면 같은 real이 나온다.
 
 ---
 
@@ -287,6 +184,8 @@ slot   :  0   1   2   3   4   5   6
 backend:  B1  B0  B1  B0  B2  B2  B0
 ```
 
+![[katran-maglev-fill.png]]
+
 여기서 B2가 죽어서 빠지면 (남은 B0, B1로 다시 fill):
 
 ```text
@@ -314,6 +213,8 @@ key  = RING_SIZE * vip_num + hash;
 real_id = *bpf_map_lookup_elem(&ch_rings, &key);  // slot → real id
 real    =  bpf_map_lookup_elem(&reals, &real_id); // real id → IP
 ```
+
+![[katran-ch-rings.png]]
 
 > 해시 입력에 **dst(VIP)가 없다**. VIP 구분은 `vip_num * RING_SIZE` offset이 대신한다. 즉 `ch_rings`는 모든 VIP의 ring을 이어붙인 1차원 `ARRAY` 하나다.
 
@@ -345,6 +246,8 @@ ip_src = create_encap_ipv4_src(sport, client_ip);  // outer src 생성 (아래)
 create_v4_hdr(iph, tos, ip_src, real->dst, len, IPPROTO_IPIP);
 ```
 
+![[katran-encap-header.png]]
+
 ### outer src가 LB IP가 아니다?
 
 ```c
@@ -355,19 +258,7 @@ return (0xFFFF0000 & ip_suffix) | IPIP_V4_PREFIX;  // 172.16.x.y
 
 outer src를 LB IP 하나로 고정하면, real server 입장에서 모든 tunneled 패킷이 같은 (src, dst) 쌍이 된다. IPIP에는 port가 없어서 real의 NIC RSS가 IP로만 해시하는데, 그러면 **전부 한 CPU로 몰린다**.
 
-```mermaid
-flowchart LR
-    LB["`**LB**
-    outer src = 172.16.x.y
-    (flow마다 다름)`"] --> NIC["`real의 NIC
-    outer 헤더로 RSS`"]
-    NIC --> C0["`CPU0`"]
-    NIC --> C1["`CPU1`"]
-    NIC --> CN["`CPUn`"]
-
-    style LB fill:#fff3cd,stroke:#ffc107,color:#000
-    style NIC fill:#6c757d,stroke:#495057,color:#fff
-```
+![[katran-rss-outer-src.png]]
 
 > client의 (ip, port)를 outer src에 XOR로 심어서, **real server에서도 RSS가 퍼지게** 만든다. LB에서 통했던 "flow당 CPU 고정"이 real에서도 그대로 성립한다.
 
@@ -375,17 +266,15 @@ IPv6도 같은 방식으로 RFC 6666 discard prefix(`0100::/64`)에 flow 정보�
 
 real server에서는 ipip tunnel device가 outer 헤더를 벗겨내면 dst=VIP인 원본 패킷이 나온다 (VIP는 real의 loopback에 붙어 있다). 응답은 real이 src=VIP로 client에 직접 보낸다. 이게 앞에서 말한 DSR이다.
 
-```mermaid
-flowchart LR
-    C["`client`"] -->|"dst=VIP"| LB["`**katran**
-    encap + XDP_TX`"]
-    LB -->|"outer dst=real (IPIP)"| R["`**real server**
-    decap 후 처리`"]
-    R -->|"src=VIP로 직접 응답"| C
+![[katran-dsr.png]]
 
-    style LB fill:#fff3cd,stroke:#ffc107,color:#000
-    style R fill:#d4edda,stroke:#28a745,color:#000
-```
+---
+
+## 정리
+
+![[katran-summary.png]]
+
+> control plane은 map을 쓰고, data plane은 패킷마다 그 map을 읽어 real을 고른 뒤 IPIP로 쏜다. 응답은 LB를 거치지 않는다.
 
 ---
 

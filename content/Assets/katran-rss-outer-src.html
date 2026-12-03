@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>outer src를 flow마다 바꾸는 이유</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Comparison · Imported from Mermaid · doc-inline · balanced</p>
+    <h1>outer src를 flow마다 바꾸는 이유</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="katran-rss-outer-src-title katran-rss-outer-src-desc">
+<title id="katran-rss-outer-src-title">outer src를 flow마다 바꾸는 이유</title>
+<desc id="katran-rss-outer-src-desc">outer src를 LB IP 하나로 고정하면 real의 NIC RSS가 모든 tunneled 패킷을 한 CPU로 보내지만, flow마다 다른 172.16.x.y를 쓰면 여러 CPU로 퍼진다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="40" width="424" height="312" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.18)" stroke-width="0.8"/>
+<text x="56" y="64" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">outer src 고정</text>
+<rect x="496" y="40" width="424" height="312" rx="8" fill="rgba(191,69,32,0.03)" stroke="#bf4520" stroke-width="1"/>
+<text x="512" y="64" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">outer src = flow마다 다름</text>
+<line x1="252" y1="136" x2="252" y2="176" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="136" y1="232" x2="136" y2="272" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="708" y1="136" x2="708" y2="176" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<line x1="592" y1="232" x2="592" y2="272" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="708" y1="232" x2="708" y2="272" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="824" y1="232" x2="824" y2="272" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="144" y="246" width="60" height="12" rx="2" fill="#f5f5f5"/>
+<text x="174" y="255" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALL FLOWS</text>
+<rect x="88" y="80" width="328" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="88" y="80" width="328" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="252" y="103.7" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LB</text>
+<text x="252" y="120.7" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">outer src = LB IP 하나</text>
+<rect x="88" y="176" width="328" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="88" y="176" width="328" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="252" y="201.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">real NIC · RSS</text>
+<text x="252" y="215.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">hash(outer src, outer dst)</text>
+<rect x="88" y="272" width="96" height="40" rx="6" fill="#f5f5f5"/>
+<rect x="88" y="272" width="96" height="40" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="136" y="296.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CPU 0</text>
+<rect x="204" y="272" width="96" height="40" rx="6" fill="#f5f5f5"/>
+<rect x="204" y="272" width="96" height="40" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="252" y="296.2" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CPU 1</text>
+<rect x="320" y="272" width="96" height="40" rx="6" fill="#f5f5f5"/>
+<rect x="320" y="272" width="96" height="40" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="368" y="296.2" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CPU n</text>
+<rect x="544" y="80" width="328" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="544" y="80" width="328" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="708" y="103.7" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LB</text>
+<text x="708" y="120.7" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">outer src = 172.16.x.y (flow마다)</text>
+<rect x="544" y="176" width="328" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="544" y="176" width="328" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="708" y="201.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">real NIC · RSS</text>
+<text x="708" y="215.7" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">hash(outer src, outer dst)</text>
+<rect x="544" y="272" width="96" height="40" rx="6" fill="#f5f5f5"/>
+<rect x="544" y="272" width="96" height="40" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="592" y="296.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CPU 0</text>
+<rect x="660" y="272" width="96" height="40" rx="6" fill="#f5f5f5"/>
+<rect x="660" y="272" width="96" height="40" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="708" y="296.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CPU 1</text>
+<rect x="776" y="272" width="96" height="40" rx="6" fill="#f5f5f5"/>
+<rect x="776" y="272" width="96" height="40" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="824" y="296.2" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">CPU n</text>
+<text x="88" y="336" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">전부 한 CPU로 몰린다</text>
+<text x="544" y="336" fill="#bf4520" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">flow마다 다른 CPU로 퍼진다</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

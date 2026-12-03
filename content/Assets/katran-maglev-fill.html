@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maglev ring 채우기 (ring_size 7)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Process · doc-inline</p>
+    <h1>Maglev ring 채우기 (ring_size 7)</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="katran-maglev-fill-title katran-maglev-fill-desc">
+<title id="katran-maglev-fill-title">Maglev ring 채우기 (ring_size 7)</title>
+<desc id="katran-maglev-fill-desc">B0, B1, B2가 각자의 선호 순서에서 round마다 빈 slot 하나씩을 가져가, 3 round 만에 7칸 ring이 B1 B0 B1 B0 B2 B2 B0으로 채워진다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="40" y="60" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">선호 순서</text>
+<text x="228" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=0</text>
+<text x="292" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=1</text>
+<text x="356" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=2</text>
+<text x="420" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=3</text>
+<text x="484" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=4</text>
+<text x="548" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=5</text>
+<text x="612" y="60" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">i=6</text>
+<text x="40" y="96" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">B0</text>
+<text x="40" y="112" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">offset 3 · skip 4</text>
+<rect x="200" y="76" width="56" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="228" y="98" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3</text>
+<text x="228" y="114" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 1</text>
+<rect x="264" y="76" width="56" height="48" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="292" y="98" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="292" y="116" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">점유</text>
+<rect x="328" y="76" width="56" height="48" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="356" y="98" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4</text>
+<text x="356" y="116" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">점유</text>
+<rect x="392" y="76" width="56" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="420" y="98" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="420" y="114" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 2</text>
+<rect x="456" y="76" width="56" height="48" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="484" y="98" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">5</text>
+<text x="484" y="116" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">점유</text>
+<rect x="520" y="76" width="56" height="48" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="548" y="98" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="548" y="116" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">점유</text>
+<rect x="584" y="76" width="56" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="612" y="98" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">6</text>
+<text x="612" y="114" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 3</text>
+<text x="40" y="160" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">B1</text>
+<text x="40" y="176" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">offset 0 · skip 2</text>
+<rect x="200" y="140" width="56" height="48" rx="4" fill="rgba(45,49,66,0.10)" stroke="#4f5d75" stroke-width="1"/>
+<text x="228" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="228" y="178" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 1</text>
+<rect x="264" y="140" width="56" height="48" rx="4" fill="rgba(45,49,66,0.10)" stroke="#4f5d75" stroke-width="1"/>
+<text x="292" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="292" y="178" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 2</text>
+<rect x="328" y="140" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="356" y="169" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4</text>
+<rect x="392" y="140" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="420" y="169" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">6</text>
+<rect x="456" y="140" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="484" y="169" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<rect x="520" y="140" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="548" y="169" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3</text>
+<rect x="584" y="140" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="612" y="169" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">5</text>
+<text x="40" y="224" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">B2</text>
+<text x="40" y="240" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">offset 3 · skip 1</text>
+<rect x="200" y="204" width="56" height="48" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="228" y="226" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3</text>
+<text x="228" y="244" fill="#5a6580" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">점유</text>
+<rect x="264" y="204" width="56" height="48" rx="4" fill="rgba(45,49,66,0.22)" stroke="#2d3142" stroke-width="1"/>
+<text x="292" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4</text>
+<text x="292" y="242" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 1</text>
+<rect x="328" y="204" width="56" height="48" rx="4" fill="rgba(45,49,66,0.22)" stroke="#2d3142" stroke-width="1"/>
+<text x="356" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">5</text>
+<text x="356" y="242" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ROUND 2</text>
+<rect x="392" y="204" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="420" y="233" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">6</text>
+<rect x="456" y="204" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="484" y="233" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<rect x="520" y="204" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="548" y="233" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<rect x="584" y="204" width="56" height="48" rx="4" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="612" y="233" fill="rgba(45,49,66,0.32)" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="680" y="96" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">round마다 B0 → B1 → B2 순서로</text>
+<text x="680" y="116" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">선호 순서상 아직 빈 slot을</text>
+<text x="680" y="136" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">하나씩 가져간다</text>
+<text x="680" y="176" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">3 round 만에 7칸이 다 차서</text>
+<text x="680" y="196" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">나머지는 볼 필요도 없다</text>
+<line x1="40" y1="284" x2="920" y2="284" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="40" y="328" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">결과 ring</text>
+<text x="40" y="344" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">ch_rings에 기록</text>
+<text x="228" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 0</text>
+<rect x="200" y="312" width="56" height="48" rx="4" fill="rgba(45,49,66,0.10)" stroke="#4f5d75" stroke-width="1"/>
+<text x="228" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B1</text>
+<text x="292" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 1</text>
+<rect x="264" y="312" width="56" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="292" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B0</text>
+<text x="356" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 2</text>
+<rect x="328" y="312" width="56" height="48" rx="4" fill="rgba(45,49,66,0.10)" stroke="#4f5d75" stroke-width="1"/>
+<text x="356" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B1</text>
+<text x="420" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 3</text>
+<rect x="392" y="312" width="56" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="420" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B0</text>
+<text x="484" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 4</text>
+<rect x="456" y="312" width="56" height="48" rx="4" fill="rgba(45,49,66,0.22)" stroke="#2d3142" stroke-width="1"/>
+<text x="484" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B2</text>
+<text x="548" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 5</text>
+<rect x="520" y="312" width="56" height="48" rx="4" fill="rgba(45,49,66,0.22)" stroke="#2d3142" stroke-width="1"/>
+<text x="548" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B2</text>
+<text x="612" y="304" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">slot 6</text>
+<rect x="584" y="312" width="56" height="48" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="612" y="340" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B0</text>
+<line x1="40" y1="388" x2="920" y2="388" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="412" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+<rect x="136" y="400" width="20" height="16" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="164" y="412" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">그 round에 가져감</text>
+<rect x="336" y="400" width="20" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="364" y="412" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">이미 점유돼서 패스</text>
+<rect x="544" y="400" width="20" height="16" rx="2" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+<text x="572" y="412" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">도달 전에 종료</text>
+<text x="720" y="412" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">채움: B0 흰색 · B1 연회색 · B2 진회색</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

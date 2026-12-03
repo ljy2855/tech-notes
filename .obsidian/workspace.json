@@ -8,35 +8,34 @@
         "type": "tabs",
         "children": [
           {
-            "id": "517441c814e0f045",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "content/posts/network/bottom-up/L3 Network Layer.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "L3 Network Layer"
-            }
-          },
-          {
             "id": "e60dab8015503cfa",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/posts/network/sw-lb/Katran 코드 리뷰.md",
+                "file": "content/posts/network/vxlan multitant cloud service.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Katran 코드 리뷰"
+              "title": "vxlan multitant cloud service"
+            }
+          },
+          {
+            "id": "5e18c77939b831e1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "content/posts/network/bottom-up/L3 Network Layer (2) - Container Network.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "L3 Network Layer (2) - Container Network"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -91,8 +90,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -199,33 +197,33 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "e60dab8015503cfa",
+  "active": "57d3d5df39abe790",
   "lastOpenFiles": [
-    "content/Assets/l3-k8s-troubleshoot.png",
-    "content/Assets/l3-k8s-service-path.png",
-    "content/Assets/l3-k8s-pod-veth.png",
-    "content/Assets/l3-k8s-native-vs-vxlan.png",
-    "content/Assets/l3-k8s-native-routing.png",
-    "content/Assets/l3-k8s-metallb.png",
-    "content/Assets/l3-k8s-bgp-podcidr.png",
-    "content/Assets/l3-k8s-troubleshoot.html",
-    "content/Assets/l3-k8s-metallb.html",
-    "content/Assets/l3-k8s-service-path.html",
-    "content/Assets/l3-k8s-bgp-podcidr.html",
-    "content/Assets/l3-k8s-native-vs-vxlan.html",
-    "content/Assets/l3-k8s-native-routing.html",
-    "content/Assets/l3-k8s-pod-veth.html",
+    "content/posts/network/sw-lb/Katran 코드 리뷰.md",
     "content/posts/network/bottom-up/L3 Network Layer (2) - Container Network.md",
+    "content/Assets/katran-xdp-verdict.png",
+    "content/Assets/katran-summary.png",
+    "content/Assets/katran-rss-outer-src.png",
+    "content/Assets/katran-rss-lru.png",
+    "content/Assets/katran-percpu-vs-aom.png",
+    "content/Assets/katran-percpu-stats.png",
+    "content/Assets/katran-packet-flow.png",
+    "content/Assets/katran-overview.png",
+    "content/Assets/katran-map-access.png",
+    "content/Assets/katran-maglev-fill.png",
+    "content/Assets/katran-xdp-verdict.html",
+    "content/Assets/katran-summary.html",
+    "content/Assets/katran-rss-outer-src.html",
+    "content/Assets/katran-rss-lru.html",
+    "content/Assets/katran-percpu-vs-aom.html",
+    "content/Assets/katran-percpu-stats.html",
+    "content/Assets/katran-packet-flow.html",
+    "content/Assets/katran-overview.html",
+    "content/Assets/katran-map-access.html",
+    "content/Assets/katran-maglev-fill.html",
     "content/posts/network/bottom-up/L3 Network Layer.md",
     "content/posts/network/bottom-up/L2 datalink.md",
     "content/posts/network/bottom-up/L4 Transport.md",
-    "private/여행/~$26.10 다카마쓰 비용.xlsx",
-    "content/Assets/l3-evpn.png",
-    "content/Assets/l3-vxlan-encap.png",
-    "content/Assets/l3-clos-ecmp.png",
-    "content/Assets/l3-bgp-as-path.png",
-    "content/Assets/l3-evpn.html",
-    "content/Assets/l3-vxlan-encap.html",
     "content/posts/AI/Untitled.md",
     "content/notes/ai/Vector Search.md",
     "content/notes/ai/Evaluation.md",
@@ -246,7 +244,6 @@
     "content/archive/cs224n/02 N gram.md",
     "content/inbox/Resolve Deadlock.md",
     "content/inbox/Semantic Search.md",
-    "content/inbox/Service Network.md",
     "Untitled.canvas",
     "Untitled 2.canvas",
     "Untitled 3.canvas",
