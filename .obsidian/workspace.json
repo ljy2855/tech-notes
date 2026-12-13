@@ -197,8 +197,11 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "57d3d5df39abe790",
+  "active": "e60dab8015503cfa",
   "lastOpenFiles": [
+    "work/cow-fence-solution.html",
+    "work",
+    "library-read-2hnbss1v",
     "content/posts/network/sw-lb/Katran 코드 리뷰.md",
     "content/posts/network/bottom-up/L3 Network Layer (2) - Container Network.md",
     "content/Assets/katran-xdp-verdict.png",
@@ -219,8 +222,6 @@
     "content/Assets/katran-percpu-stats.html",
     "content/Assets/katran-packet-flow.html",
     "content/Assets/katran-overview.html",
-    "content/Assets/katran-map-access.html",
-    "content/Assets/katran-maglev-fill.html",
     "content/posts/network/bottom-up/L3 Network Layer.md",
     "content/posts/network/bottom-up/L2 datalink.md",
     "content/posts/network/bottom-up/L4 Transport.md",
