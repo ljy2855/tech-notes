@@ -35,7 +35,8 @@
               "title": "L3 Network Layer (2) - Container Network"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -198,8 +199,9 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "e60dab8015503cfa",
+  "active": "5e18c77939b831e1",
   "lastOpenFiles": [
+    "content/posts/network/vxlan multitant cloud service.md",
     "work/cow-fence-solution.html",
     "work",
     "library-read-2hnbss1v",
@@ -222,7 +224,6 @@
     "content/Assets/katran-percpu-vs-aom.html",
     "content/Assets/katran-percpu-stats.html",
     "content/Assets/katran-packet-flow.html",
-    "content/Assets/katran-overview.html",
     "content/posts/network/bottom-up/L3 Network Layer.md",
     "content/posts/network/bottom-up/L2 datalink.md",
     "content/posts/network/bottom-up/L4 Transport.md",
@@ -237,7 +238,6 @@
     "content/posts/retrospective/Untitled.md",
     "content/posts/retrospective/입사 1주년 회고.md",
     "content/notes/network/split tunnel (1편) VPN.md",
-    "content/posts/network/vxlan multitant cloud service.md",
     "content/notes/network/split tunnel.md",
     "content/posts/network/DC Topology.md",
     "Untitled.md",
